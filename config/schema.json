@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Naver Email Skill Configuration",
+  "description": "Configuration for Naver Email IMAP/SMTP integration",
+  "required": ["email", "appPassword"],
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Your Naver email address",
+      "format": "email",
+      "examples": ["user@naver.com"]
+    },
+    "appPassword": {
+      "type": "string",
+      "description": "Naver app password for IMAP/SMTP authentication",
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "imap": {
+      "type": "object",
+      "description": "IMAP server settings",
+      "properties": {
+        "host": {
+          "type": "string",
+          "default": "imap.naver.com"
+        },
+        "port": {
+          "type": "number",
+          "default": 993
+        },
+        "tls": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "smtp": {
+      "type": "object",
+      "description": "SMTP server settings",
+      "properties": {
+        "host": {
+          "type": "string",
+          "default": "smtp.naver.com"
+        },
+        "port": {
+          "type": "number",
+          "default": 465
+        },
+        "secure": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "maxEmails": {
+      "type": "number",
+      "description": "Maximum number of emails to fetch",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    }
+  }
+}

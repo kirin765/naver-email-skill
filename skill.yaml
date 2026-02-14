@@ -1,0 +1,14 @@
+name: naver-email
+version: 1.0.0
+description: Naver Email integration skill for OpenClaw (IMAP/SMTP)
+author: kirin765
+homepage: https://github.com/kirin765/naver-email
+tags:
+  - email
+  - naver
+  - imap
+  - smtp
+license: MIT
+runtime: node
+entryPoint: dist/main.js
+configSchema: config/schema.json
